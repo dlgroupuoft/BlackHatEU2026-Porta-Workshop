@@ -1,0 +1,35 @@
+# Lab 2 - Logto (CVE-2026-15611). Admin Console: http://localhost:3002
+name: porta-lab-logto
+services:
+  logto-db:
+    image: docker.io/library/postgres:17.9-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: p0stgr3s
+      POSTGRES_DB: logto
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+  logto:
+    image: docker.io/svhd/logto:1.37.1
+    entrypoint: ["sh", "-c", "npm run cli db seed -- --swe && npm start"]
+    environment:
+      DB_URL: postgres://postgres:p0stgr3s@logto-db:5432/logto
+      ENDPOINT: http://localhost:3001
+      ADMIN_ENDPOINT: http://localhost:3002
+    ports: ["3001:3001", "3002:3002"]
+    restart: on-failure
+    depends_on:
+      logto-db: {condition: service_healthy}
+  mock-idp:
+    image: docker.io/jasonzhou1/porta-workshop-mock-idp:1.0
+  lab:
+    image: docker.io/jasonzhou1/porta-workshop-lab:1.0
+    profiles: [lab]
+    environment:
+      LAB: logto
+      FORWARDS: "3001:logto:3001 3002:logto:3002 9091:mock-idp:9090"
+    volumes: ["./work:/work"]
+    depends_on: [mock-idp]
