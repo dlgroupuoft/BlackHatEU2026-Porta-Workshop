@@ -1,3 +1,4 @@
 __pycache__/
 lab_config.json
 *.orig
+offline/

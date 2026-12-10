@@ -8,3 +8,8 @@
   GitHub URL), runs `pull.sh`, and runs both labs end to end: setup, the blank
   exercise, the solution, and a filled-in exercise. Every exploit must print
   `EXPLOITED`, which the scripts decide from the broker's own admin API.
+- `make-offline-bundle.py [dir]` writes the USB bundles
+  `porta-workshop-images-{amd64,arm64}.tar` (~0.9 GB each) plus `SHA256SUMS`,
+  straight from the registries (no Docker disk space used). Put both on each
+  stick together with a copy of this repository. Rebuild them whenever an
+  image tag in `lab*/docker-compose.yml` changes.

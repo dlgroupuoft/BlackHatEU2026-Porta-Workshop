@@ -12,7 +12,7 @@ x-authentik-env: &authentik-env
   AUTHENTIK_BOOTSTRAP_TOKEN: demo-authentik-bootstrap-api-token
 services:
   postgresql:
-    image: docker.io/library/postgres:16-alpine
+    image: docker.io/library/postgres:17.9-alpine
     environment:
       POSTGRES_DB: authentik
       POSTGRES_USER: authentik
